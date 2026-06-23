@@ -5,6 +5,7 @@
     "incident_response"
   ],
   "policies": [
+    "accepted_ca_default",
     "adaptive_threshold_pressure_diffusion",
     "adaptive_threshold_with_hysteresis",
     "all_rules_alternate_order",
@@ -68,6 +69,11 @@
   "ticks": 120,
   "size": "smoke",
   "rule_parameters": {
+    "accepted_ca_default": {
+      "composition_profile": "best_three_rule_composition",
+      "topology_profile": "combined_task_tool_and_budget",
+      "accepted_experiments": "EXP-001-policy-ablation,EXP-003-neighborhood-topology"
+    },
     "adaptive_threshold_pressure_diffusion": {},
     "adaptive_threshold_with_hysteresis": {},
     "all_rules_alternate_order": {},
@@ -140,5 +146,5 @@
     "false_completion_rate": "Completed task fraction below workload acceptance threshold.",
     "run_to_run_variance": "Within-policy variance estimate for stability experiments."
   },
-  "git_commit": "635e3c2"
+  "git_commit": "eeffb7c"
 }

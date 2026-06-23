@@ -12,6 +12,7 @@ Baseline policies:
 
 CA policy families:
 
+- promoted accepted default profile
 - pressure diffusion
 - verifier recruitment
 - recursion suppression
@@ -19,6 +20,8 @@ CA policy families:
 - merge coordination
 - composed policies
 - topology, verification, failure, spawn, quorum, and async variants
+
+The promoted simulation default is `accepted_ca_default`, which combines the accepted `best_three_rule_composition` and `combined_task_tool_and_budget` profiles.
 
 ## Metrics
 

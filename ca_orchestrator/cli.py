@@ -8,6 +8,7 @@ import typer
 from ca_orchestrator.analysis import analyze_run
 from ca_orchestrator.experiments import run_baseline, run_experiments
 from ca_orchestrator.model import BenchmarkSize
+from ca_orchestrator.rules import DEFAULT_CA_POLICY
 from ca_orchestrator.simulator import simulate_run
 from ca_orchestrator.workloads import workload_names
 
@@ -19,7 +20,7 @@ app.add_typer(experiment_app, name="experiment")
 @app.command()
 def simulate(
     workload: Annotated[str, typer.Option()] = "research_tree",
-    rule: Annotated[str, typer.Option()] = "all_rules_default_order",
+    rule: Annotated[str, typer.Option()] = DEFAULT_CA_POLICY,
     nodes: Annotated[int, typer.Option()] = 64,
     ticks: Annotated[int, typer.Option()] = 500,
     seed: Annotated[int, typer.Option()] = 42,

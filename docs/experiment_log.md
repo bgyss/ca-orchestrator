@@ -12,3 +12,4 @@
 | 2026-06-23 | EXP-006-recursion-suppression | `runs/experiments/latest` | shared final experiment run | mixed | `combined_with_hysteresis`, +20.93% favorable delta | fail | hold | Cost improved but guardrails failed. |
 | 2026-06-23 | EXP-007-merge-quorum | `runs/experiments/latest` | shared final experiment run | mixed | `immediate_merge`, +3.87% favorable delta | fail | reject for now | Did not meet 10 percent final improvement threshold. |
 | 2026-06-23 | EXP-008-async-staleness | `runs/experiments/latest` | shared final experiment run | mixed | `staleness_penalty_async_updates`, +2.42% favorable delta | pass | retest | Guardrails passed but primary metric improvement was below acceptance threshold. |
+| 2026-06-23 | accepted-default-promotion | `ca_orchestrator/rules.py` | implementation follow-up | implemented | `accepted_ca_default` | n/a | done | Promoted accepted composition and topology variants into the simulation CLI default profile. |

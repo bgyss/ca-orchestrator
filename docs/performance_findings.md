@@ -2,7 +2,7 @@
 
 | experiment_id | candidate | label | primary_metric_delta | ci_95 | win_rate | workloads_passed | guardrail_status | result_directory |
 | --- | --- | --- | ---: | --- | ---: | ---: | --- | --- |
-| EXP-001-policy-ablation | `best_three_rule_composition` | accepted | 31.15% | [0.152, 0.169] | 1.00 | 3 | pass | `runs/experiments/latest` |
+| EXP-001-policy-ablation | `accepted_ca_default` | accepted | 33.49% | [0.165, 0.182] | 1.00 | 3 | pass | `runs/experiments/latest` |
 | EXP-002-adaptive-pressure | `deadline_aware_adaptive_pressure` | mixed | 18.09% | [88.353, 112.004] | 1.00 | 2 | fail | `runs/experiments/latest` |
 | EXP-003-neighborhood-topology | `combined_task_tool_and_budget` | accepted | 19.70% | [0.093, 0.111] | 1.00 | 3 | pass | `runs/experiments/latest` |
 | EXP-004-verification-budget | `quality_risk_weighted_verification` | mixed | 12.12% | [0.055, 0.071] | 1.00 | 0 | fail | `runs/experiments/latest` |
@@ -21,7 +21,7 @@
 
 ## Accepted Improvements
 
-- `EXP-001-policy-ablation` accepted `best_three_rule_composition` with 31.15% favorable primary-metric delta across 3 passing workloads.
+- `EXP-001-policy-ablation` accepted `accepted_ca_default` with 33.49% favorable primary-metric delta across 3 passing workloads.
 - `EXP-003-neighborhood-topology` accepted `combined_task_tool_and_budget` with 19.70% favorable primary-metric delta across 3 passing workloads.
 
 ## Mixed Or Rejected Experiments
@@ -47,7 +47,7 @@
 
 ## Recommendations
 
-- Promote the accepted variants into the default CA policy profile and keep the frozen baseline directory unchanged for regression checks.
+- Keep `accepted_ca_default` as the simulation CLI default and preserve the frozen baseline directory for regression checks.
 - Add richer simulator state for topology radius, failure injection type, and verifier targeting so the next run can separate mechanism from aggregate policy effect.
 - Keep all future claims tied to `runs/experiments/latest/paired_comparisons.csv`, `experiment_summaries.csv`, and saved `run_config.json` seed sets.
 

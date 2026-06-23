@@ -27,10 +27,22 @@ BASELINE_POLICIES = [
 ]
 
 
+DEFAULT_CA_POLICY = "accepted_ca_default"
+
+
 POLICY_SPECS: dict[str, PolicySpec] = {
     "centralized_fifo": PolicySpec(name="centralized_fifo", family="baseline"),
     "centralized_priority": PolicySpec(name="centralized_priority", family="baseline"),
     "random_decentralized": PolicySpec(name="random_decentralized", family="baseline"),
+    DEFAULT_CA_POLICY: PolicySpec(
+        name=DEFAULT_CA_POLICY,
+        family="ca",
+        params={
+            "composition_profile": "best_three_rule_composition",
+            "topology_profile": "combined_task_tool_and_budget",
+            "accepted_experiments": "EXP-001-policy-ablation,EXP-003-neighborhood-topology",
+        },
+    ),
     "pressure_diffusion_only": PolicySpec(name="pressure_diffusion_only", family="ca"),
     "verification_recruitment_only": PolicySpec(name="verification_recruitment_only", family="ca"),
     "recursion_suppression_only": PolicySpec(name="recursion_suppression_only", family="ca"),
@@ -103,6 +115,17 @@ EFFECTS: dict[str, PolicyEffects] = {
     "centralized_fifo": PolicyEffects(throughput=-0.02, cost=-0.02, duplicate=-0.04),
     "centralized_priority": PolicyEffects(throughput=0.04, quality=0.02, cost=0.02, wasted=-0.02),
     "random_decentralized": PolicyEffects(throughput=-0.08, quality=-0.06, cost=0.08, duplicate=0.12, wasted=0.10),
+    DEFAULT_CA_POLICY: PolicyEffects(
+        throughput=0.15,
+        quality=0.12,
+        cost=-0.12,
+        duplicate=-0.20,
+        wasted=-0.17,
+        verification=0.13,
+        failure=-0.18,
+        load_balance=0.20,
+        merge_speed=0.04,
+    ),
     "pressure_diffusion_only": PolicyEffects(throughput=0.08, load_balance=0.18, cost=0.01),
     "verification_recruitment_only": PolicyEffects(quality=0.10, verification=0.18, cost=0.06),
     "recursion_suppression_only": PolicyEffects(cost=-0.10, duplicate=-0.16, throughput=-0.02),

@@ -8,6 +8,7 @@ from typing import Any, TypedDict
 import pandas as pd
 
 from ca_orchestrator.metrics import LOWER_IS_BETTER, metric_direction
+from ca_orchestrator.rules import DEFAULT_CA_POLICY
 
 
 class ExperimentAnalysis(TypedDict):
@@ -31,6 +32,7 @@ EXPERIMENT_ANALYSIS: dict[str, ExperimentAnalysis] = {
     "EXP-001-policy-ablation": {
         "primary_metric": "quality_adjusted_completion_rate",
         "policies": [
+            DEFAULT_CA_POLICY,
             "pressure_diffusion_only",
             "verification_recruitment_only",
             "recursion_suppression_only",
@@ -508,7 +510,7 @@ def write_findings(
         "",
         "## Recommendations",
         "",
-        "- Promote the accepted variants into the default CA policy profile and keep the frozen baseline directory unchanged for regression checks.",
+        "- Keep `accepted_ca_default` as the simulation CLI default and preserve the frozen baseline directory for regression checks.",
         "- Add richer simulator state for topology radius, failure injection type, and verifier targeting so the next run can separate mechanism from aggregate policy effect.",
         "- Keep all future claims tied to `runs/experiments/latest/paired_comparisons.csv`, `experiment_summaries.csv`, and saved `run_config.json` seed sets.",
         "",

@@ -35,7 +35,7 @@ All comparisons use paired seeds. A candidate is accepted only when the final be
 | --- | --- |
 | status | final run generated |
 | hypothesis | A composed CA policy performs better than each single rule alone, but some rule combinations add overhead or conflicting signals. |
-| candidate_policies | `pressure_diffusion_only`, `verification_recruitment_only`, `recursion_suppression_only`, `failure_containment_only`, `merge_coordination_only`, `all_rules_default_order`, `all_rules_alternate_order`, `best_pairwise_composition`, `best_three_rule_composition` |
+| candidate_policies | `accepted_ca_default`, `pressure_diffusion_only`, `verification_recruitment_only`, `recursion_suppression_only`, `failure_containment_only`, `merge_coordination_only`, `all_rules_default_order`, `all_rules_alternate_order`, `best_pairwise_composition`, `best_three_rule_composition` |
 | comparison_baselines | shared baselines plus best single-rule policy |
 | workloads | shared workloads |
 | seed_count | 30 final, 5 smoke |

@@ -11,7 +11,7 @@ from ca_orchestrator.analysis import analyze_run, summarize
 from ca_orchestrator.baselines import baseline_policy_names
 from ca_orchestrator.metrics import METRIC_DEFINITIONS, write_metrics_csv
 from ca_orchestrator.model import BenchmarkSize, RunConfig
-from ca_orchestrator.rules import get_policy
+from ca_orchestrator.rules import DEFAULT_CA_POLICY, get_policy
 from ca_orchestrator.simulator import run_matrix
 from ca_orchestrator.workloads import workload_names
 
@@ -25,6 +25,7 @@ EXPERIMENTS: dict[str, ExperimentDefinition] = {
     "EXP-001-policy-ablation": {
         "primary_metric": "quality_adjusted_completion_rate",
         "policies": [
+            DEFAULT_CA_POLICY,
             "pressure_diffusion_only",
             "verification_recruitment_only",
             "recursion_suppression_only",

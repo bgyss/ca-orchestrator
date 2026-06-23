@@ -9,7 +9,7 @@
     "EXP-007-merge-quorum",
     "EXP-008-async-staleness"
   ],
-  "comparison_count": 150,
+  "comparison_count": 153,
   "summary_count": 8,
   "comparison_requirements": [
     "best_centralized",
