@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ca-orchestrator-controller
+  namespace: ca-orchestrator
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ca-orchestrator-controller
+  template:
+    metadata:
+      labels:
+        app: ca-orchestrator-controller
+    spec:
+      containers:
+        - name: controller
+          image: ca-orchestrator:latest
+          imagePullPolicy: IfNotPresent
+          args: ["ca-orchestrator", "run-runtime"]
+          envFrom:
+            - configMapRef:
+                name: ca-orchestrator-config
