@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ca-orchestrator-worker
+  namespace: ca-orchestrator
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: ca-orchestrator-worker
+  template:
+    metadata:
+      labels:
+        app: ca-orchestrator-worker
+    spec:
+      containers:
+        - name: worker
+          image: ca-orchestrator:latest
+          imagePullPolicy: IfNotPresent
+          args: ["ca-orchestrator", "run-runtime", "--steps", "10"]
+          envFrom:
+            - configMapRef:
+                name: ca-orchestrator-config

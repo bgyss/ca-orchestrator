@@ -1,0 +1,13 @@
+name: software_build_swarm
+roles:
+  - planner
+  - implementer
+  - test_writer
+  - reviewer
+  - docs_writer
+  - integration_fixer
+stressors:
+  - failing_tests
+  - merge_conflicts
+  - redundant_attempts
+  - slow_tool_calls

@@ -1,0 +1,13 @@
+name: research_tree
+roles:
+  - research_coordinator
+  - source_finder
+  - paper_summarizer
+  - contradiction_checker
+  - synthesis_agent
+  - verifier
+stressors:
+  - duplicate_sources
+  - low_confidence_summaries
+  - unavailable_tools
+  - token_budget_pressure

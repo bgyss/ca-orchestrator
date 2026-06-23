@@ -1,0 +1,50 @@
+[project]
+name = "ca-orchestrator"
+version = "0.1.0"
+description = "Cellular-automata-inspired orchestration simulator for agent organizations."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "networkx>=3.2",
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "pydantic>=2.5",
+    "pyyaml>=6.0",
+    "rich>=13.7",
+    "typer>=0.12",
+]
+
+[project.optional-dependencies]
+dev = [
+    "mypy>=1.8",
+    "pytest>=8.0",
+    "ruff>=0.5",
+]
+infra = [
+    "aws-cdk-lib>=2.150",
+    "aws-cdk.lambda-layer-kubectl-v30>=2.0",
+    "constructs>=10.3",
+]
+
+[project.scripts]
+ca-orchestrator = "ca_orchestrator.cli:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["networkx.*", "yaml.*"]
+ignore_missing_imports = true

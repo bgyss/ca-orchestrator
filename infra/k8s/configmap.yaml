@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ca-orchestrator-config
+  namespace: ca-orchestrator
+data:
+  CA_ORCHESTRATOR_MODE: "mock"
+  CA_ORCHESTRATOR_REAL_LLM: "false"

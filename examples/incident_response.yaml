@@ -1,0 +1,13 @@
+name: incident_response
+roles:
+  - incident_commander
+  - log_analyst
+  - metrics_analyst
+  - deploy_rollback_agent
+  - customer_comms_agent
+  - postmortem_agent
+stressors:
+  - partial_observability
+  - false_alarms
+  - dependency_failures
+  - deadline_pressure
