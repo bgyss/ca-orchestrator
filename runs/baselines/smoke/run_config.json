@@ -1,0 +1,48 @@
+{
+  "workloads": [
+    "research_tree",
+    "software_build_swarm",
+    "incident_response"
+  ],
+  "policies": [
+    "centralized_fifo",
+    "centralized_priority",
+    "random_decentralized"
+  ],
+  "seeds": [
+    1000,
+    1001,
+    1002,
+    1003,
+    1004
+  ],
+  "nodes": 64,
+  "ticks": 120,
+  "size": "smoke",
+  "rule_parameters": {
+    "centralized_fifo": {},
+    "centralized_priority": {},
+    "random_decentralized": {}
+  },
+  "metric_definitions": {
+    "completion_rate": "Completed task fraction from 0 to 1.",
+    "mean_completion_time": "Mean simulated ticks to completion.",
+    "p95_completion_time": "95th percentile simulated ticks to completion.",
+    "cost_spent": "Total simulated cost units spent.",
+    "cost_per_completed_task": "Cost divided by completed task count.",
+    "wasted_work": "Simulated work units spent on failed or invalidated paths.",
+    "duplicate_effort": "Simulated redundant work units.",
+    "verification_coverage": "Fraction of completed outputs checked by verifier agents.",
+    "failure_containment_time": "Ticks until failure impact stops spreading.",
+    "queue_depth_mean": "Mean local queue depth.",
+    "queue_depth_p95": "95th percentile local queue depth.",
+    "load_imbalance_mean": "Mean spread between high and low node load.",
+    "spawned_agents": "Number of simulated spawned agents.",
+    "terminated_agents": "Number of simulated terminated agents.",
+    "quality_score": "Mean latent quality score from 0 to 1.",
+    "quality_adjusted_completion_rate": "completion_rate * quality_score for completed tasks.",
+    "false_completion_rate": "Completed task fraction below workload acceptance threshold.",
+    "run_to_run_variance": "Within-policy variance estimate for stability experiments."
+  },
+  "git_commit": "635e3c2"
+}

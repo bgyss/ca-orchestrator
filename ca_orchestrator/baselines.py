@@ -77,3 +77,10 @@ def run_baseline(
         constraints_ticks=workload_spec.constraints.deadline_ticks,
     )
     return simulator.run(ticks)
+
+
+
+def baseline_policy_names() -> list[str]:
+    from ca_orchestrator.rules import BASELINE_POLICIES
+
+    return list(BASELINE_POLICIES)

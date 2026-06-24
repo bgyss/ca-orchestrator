@@ -1,0 +1,9 @@
+experiment_id,candidate,label,primary_metric_delta,ci_95,win_rate,workloads_passed,guardrail_status,result_directory
+EXP-001-policy-ablation,accepted_ca_default,accepted,33.49126085305654,"[0.165, 0.182]",1.0,3,pass,runs/experiments/latest
+EXP-002-adaptive-pressure,deadline_aware_adaptive_pressure,mixed,18.09379394638975,"[88.353, 112.004]",1.0,2,fail,runs/experiments/latest
+EXP-003-neighborhood-topology,combined_task_tool_and_budget,accepted,19.700290596488973,"[0.093, 0.111]",1.0,3,pass,runs/experiments/latest
+EXP-004-verification-budget,quality_risk_weighted_verification,mixed,12.124197927646845,"[0.055, 0.071]",1.0,0,fail,runs/experiments/latest
+EXP-005-failure-containment,quarantine_with_recovery_probe,mixed,28.018627776046127,"[35.287, 50.350]",1.0,0,fail,runs/experiments/latest
+EXP-006-recursion-suppression,combined_with_hysteresis,mixed,20.933650588007755,"[0.463, 0.530]",1.0,0,fail,runs/experiments/latest
+EXP-007-merge-quorum,immediate_merge,mixed,3.869011810638581,"[10.845, 17.859]",0.9888888888888889,0,fail,runs/experiments/latest
+EXP-008-async-staleness,staleness_penalty_async_updates,mixed,2.4162329455791745,"[0.006, 0.020]",0.7666666666666666,0,pass,runs/experiments/latest

@@ -1,0 +1,9 @@
+experiment_id,candidate,label,primary_metric_delta,ci_95,win_rate,workloads_passed,guardrail_status,result_directory
+EXP-001-policy-ablation,n/a,inconclusive,0.0,"[0.000, 0.000]",0.0,0,missing,runs/experiments/latest
+EXP-002-adaptive-pressure,n/a,inconclusive,0.0,"[0.000, 0.000]",0.0,0,missing,runs/experiments/latest
+EXP-003-neighborhood-topology,n/a,inconclusive,0.0,"[0.000, 0.000]",0.0,0,missing,runs/experiments/latest
+EXP-004-verification-budget,n/a,inconclusive,0.0,"[0.000, 0.000]",0.0,0,missing,runs/experiments/latest
+EXP-005-failure-containment,n/a,inconclusive,0.0,"[0.000, 0.000]",0.0,0,missing,runs/experiments/latest
+EXP-006-recursion-suppression,n/a,inconclusive,0.0,"[0.000, 0.000]",0.0,0,missing,runs/experiments/latest
+EXP-007-merge-quorum,n/a,inconclusive,0.0,"[0.000, 0.000]",0.0,0,missing,runs/experiments/latest
+EXP-008-async-staleness,n/a,inconclusive,0.0,"[0.000, 0.000]",0.0,0,missing,runs/experiments/latest

@@ -1,0 +1,19 @@
+{
+  "experiments": [
+    "EXP-001-policy-ablation",
+    "EXP-002-adaptive-pressure",
+    "EXP-003-neighborhood-topology",
+    "EXP-004-verification-budget",
+    "EXP-005-failure-containment",
+    "EXP-006-recursion-suppression",
+    "EXP-007-merge-quorum",
+    "EXP-008-async-staleness"
+  ],
+  "comparison_count": 483,
+  "summary_count": 8,
+  "comparison_requirements": [
+    "best_centralized",
+    "random_decentralized",
+    "previous_best_ca"
+  ]
+}

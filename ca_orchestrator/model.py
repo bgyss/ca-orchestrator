@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from enum import StrEnum
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
@@ -171,3 +171,70 @@ class GlobalConstraints(BaseModel):
 class RuleResult(BaseModel):
     node: AgentNode
     metrics: dict[str, float] = Field(default_factory=dict)
+
+
+class WorkloadName(StrEnum):
+    RESEARCH_TREE = "research_tree"
+    SOFTWARE_BUILD_SWARM = "software_build_swarm"
+    INCIDENT_RESPONSE = "incident_response"
+
+
+class BenchmarkSize(StrEnum):
+    SMOKE = "smoke"
+    FINAL = "final"
+
+
+class WorkloadSpec(BaseModel):
+    name: WorkloadName
+    base_complexity: float
+    quality_threshold: float
+    deadline_pressure: float
+    budget_pressure: float
+    failure_risk: float
+    duplication_risk: float
+    verification_need: float
+
+
+class PolicySpec(BaseModel):
+    name: str
+    family: str
+    params: dict[str, float | str | int | bool] = Field(default_factory=dict)
+
+
+class RunConfig(BaseModel):
+    workloads: list[str]
+    policies: list[str]
+    seeds: list[int]
+    nodes: int
+    ticks: int
+    size: BenchmarkSize
+    rule_parameters: dict[str, dict[str, float | str | int | bool]]
+    metric_definitions: dict[str, str]
+    git_commit: str | None = None
+
+
+class RunMetric(BaseModel):
+    workload: str
+    policy: str
+    seed: int
+    completion_rate: float
+    mean_completion_time: float
+    p95_completion_time: float
+    cost_spent: float
+    cost_per_completed_task: float
+    wasted_work: float
+    duplicate_effort: float
+    verification_coverage: float
+    failure_containment_time: float
+    queue_depth_mean: float
+    queue_depth_p95: float
+    load_imbalance_mean: float
+    spawned_agents: float
+    terminated_agents: float
+    quality_score: float
+    quality_adjusted_completion_rate: float
+    false_completion_rate: float
+    run_to_run_variance: float = 0.0
+
+
+MetricDirection = Literal["higher", "lower"]
